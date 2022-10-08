@@ -32,8 +32,15 @@ Only two db functions:
 
 1. ask for a magic link email (bool: confirm vs reset pass) (->send, return whether too soon)
    1. JWT token will have user email and time of emission
-   2. the user email, name and token will be sent to node server via NOTIFY
-   3. Node server will use nodemailer
+   2. design 1: the user email, name and token will be sent to dispatcher via NOTIFY
+   3. design 2: the dispatcher will initiate everything when user is created, will ask BE for token
+      * Gain: token creation independent from insert
+   4. in either case:
+      * The dispatcher will first set the variable that the email will be sent.
+      * The dispatcher sends the email with nodemailer
+      * In case of error, clear that variable. The dispatcher may know to try again after some time. (in-memory)
+      * failure case: fails email, fails to send the variable. User must be able to ask for a re-send.
+   4. In either case, dispatcher looks for all mail-less unconfirmed users and attempts sending mail at startup.
 2. check a magic link token
    1. Sets confirmed if needed
    2. Sets last_login
