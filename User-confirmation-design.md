@@ -22,11 +22,17 @@
 ## Database changes
 
 Member table:
-  confirmed: bool (F)
-  last_login: timestamp
-  last_login_email_sent: timestamp
 
-Email server params will be in new server_data table.
+ *  confirmed: bool (F)
+ *  last_login: timestamp
+ *  last_login_email_sent: timestamp
+
+Email server params will be in new server_data table. Also server URL and templates.
+Question: How to populate the table? I don't think migrations are exactly the right way.
+Do we want to have continued access to the default (so we can revert?)
+Do we want to upgrade when the default changes (but not when an edit was made)?
+Do we want a preference cascade?
+(Tempted to use database vars and a reset function. Ah, interesting.)
 
 Db functions: 
 
